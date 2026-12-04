@@ -9,33 +9,15 @@ A: Calculate the product of the 3 most commonly occurring IDs.
 B: Calculate the product of the 3 least commonly occurring IDs.
 """
 
-import argparse
 import re
 from collections import Counter
-from collections.abc import Iterator
 from math import prod
 from pathlib import Path
 
+from aoc_helpers import parse_args, read_lines
+
 INPUT_FILE = "input.txt"
 TEST_INPUT_FILE = "test_input.txt"
-
-
-def read_lines(
-    input_src: str | Path, pattern: re.Pattern[str]
-) -> Iterator[re.Match[str]]:
-    """Read matching data from every line of a file
-
-    Args:
-        input_src (str | Path): Name or path of file to read.
-        pattern (re.Pattern[str]): Pattern to match in every line.
-
-    Returns:
-        Iterator[re.Match[str]]: Iterator of data matches on lines.
-    """
-    with open(input_src, mode="r") as f:
-        for line in f:
-            if data := re.prefixmatch(pattern, line):
-                yield data
 
 
 def main(test: bool = False) -> None:
@@ -91,8 +73,4 @@ def main(test: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--test", help="Use the test input", action="store_true")
-    args = parser.parse_args()
-
-    main(test=args.test)
+    main(test=parse_args().test)
