@@ -27,7 +27,7 @@ class Graph:
     nodes: dict[str, list[str]]
 
     @classmethod
-    def from_lines(cls, lines: Iterable[str]) -> "Graph":
+    def from_lines(cls, lines: Iterable[str]) -> Graph:
         nodes: dict[str, list[str]] = {}
         for line in lines:
             if match := NODE_PATTERN.match(line):

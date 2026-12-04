@@ -168,7 +168,7 @@ class Warehouse:
         self.double_robot_position = self.robot_position[0], self.robot_position[1] * 2
 
     @classmethod
-    def from_text(cls, text: str) -> "Warehouse":
+    def from_text(cls, text: str) -> Warehouse:
         """
         Create a Warehouse from a text string.
 
@@ -273,7 +273,6 @@ class Warehouse:
         next_position = start[0] + move.y, start[1] + move.x
 
         while (grid_cell := grid[next_position[0]][next_position[1]]) != Cell.WALL:
-
             movable_positions.append(next_position)
 
             if grid_cell == Cell.EMPTY:

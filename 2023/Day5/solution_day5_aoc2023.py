@@ -1,6 +1,5 @@
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
 
 INPUT_FILE = "input_day5_aoc2023.txt"
 
@@ -28,18 +27,18 @@ class MapRange(UnitRange):
             f"{self.destination_start}-{self.destination_start + self.length}"
         )
 
-    def translate(self, num: int) -> Optional[int]:
+    def translate(self, num: int) -> int | None:
         """Return destination number for input number if within source range"""
         if self.source_start <= num < self.source_start + self.length:
             return num - self.source_start + self.destination_start
 
-    def reverse_translate(self, num: int) -> Optional[int]:
+    def reverse_translate(self, num: int) -> int | None:
         """Return source number for input number if within destination range"""
         if self.destination_start <= num < self.destination_start + self.length:
             return num - self.destination_start + self.source_start
 
 
-def read_input_maps() -> Dict[str, List]:
+def read_input_maps() -> dict[str, list]:
     """Read separate input sections from file"""
 
     input_maps = {}
@@ -51,7 +50,7 @@ def read_input_maps() -> Dict[str, List]:
         newline="",
     ) as f:
         input_text = f.read()
-        sections = re.split("\n\s*\n", input_text)
+        sections = re.split("\n\\s*\n", input_text)
 
         for section in sections:
             lines = section.strip().split("\n")
@@ -60,7 +59,7 @@ def read_input_maps() -> Dict[str, List]:
                 header = "seeds"
                 values = parse_nums(lines[0])
             else:
-                header = re.split("\s+", lines[0])[0].strip()
+                header = re.split(r"\s+", lines[0])[0].strip()
                 values = [parse_range(parse_nums(line.strip())) for line in lines[1:]]
 
             input_maps[header] = values
@@ -68,14 +67,14 @@ def read_input_maps() -> Dict[str, List]:
     return input_maps
 
 
-def parse_nums(text: str) -> List[int]:
+def parse_nums(text: str) -> list[int]:
     """Retrieve numbers from a string"""
 
     pattern = re.compile(r"\d+")
     return [int(num) for num in pattern.findall(string=text)]
 
 
-def parse_range(nums: List[int]) -> MapRange:
+def parse_range(nums: list[int]) -> MapRange:
     """Return a range instace from number inputs"""
 
     if len(nums) != 3:
@@ -91,7 +90,7 @@ SEED_RANGES = [
 ]
 
 
-def convert_number(num: int, trans_map: List[MapRange]) -> int:
+def convert_number(num: int, trans_map: list[MapRange]) -> int:
     """Convert number pursuant to translation map"""
 
     for map_range in trans_map:
@@ -103,7 +102,7 @@ def convert_number(num: int, trans_map: List[MapRange]) -> int:
     return num
 
 
-def reverse_convert_number(num: int, trans_map: List[MapRange]) -> int:
+def reverse_convert_number(num: int, trans_map: list[MapRange]) -> int:
     """Convert number backwards pursuant to translation map"""
 
     for map_range in trans_map:
@@ -151,7 +150,7 @@ def location_to_seed(location: int) -> int:
     return current_value
 
 
-def find_smallest_seeded_location(limit: int = 10000000) -> Optional[int]:
+def find_smallest_seeded_location(limit: int = 10000000) -> int | None:
     """Return smallest location with valid seed"""
 
     for i in range(limit):

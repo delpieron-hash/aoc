@@ -6,7 +6,7 @@ Full problem: https://adventofcode.com/2024/day/14
 
 A: Calculate the product of the number of robots in each quadrant after 100 seconds
 
-B: Find the least amount of seconds it takes for the robots to form 
+B: Find the least amount of seconds it takes for the robots to form
 a picture of a Christmas tree.
 """
 
@@ -138,7 +138,7 @@ class Robot:
     velocity: tuple[int, int]
 
     @classmethod
-    def from_text(cls, text: str) -> "Robot":
+    def from_text(cls, text: str) -> Robot:
         """
         Create a Robot instance from a text string.
 
@@ -223,7 +223,7 @@ def main() -> None:
     # position_x_seconds = [area.convert_position(*r.move_until(7672)) for r in robots]
     # area.print_map(position_x_seconds)
 
-    print(f"Problem 2: 7672")
+    print("Problem 2: 7672")
 
 
 if __name__ == "__main__":

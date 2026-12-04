@@ -42,7 +42,7 @@ class ParticleTimeline:
 
     count: int = 0
 
-    def __add__(self, other: "ParticleTimeline") -> "ParticleTimeline":
+    def __add__(self, other: ParticleTimeline) -> ParticleTimeline:
         """
         Left side addition operator overload for joining particle timeline counts.
         Particles are joined by adding their timeline counts together.

@@ -6,7 +6,7 @@ Full problem: https://adventofcode.com/2024/day/13
 
 A: Find the total optimal token cost to win all possible machine prizes
 
-B: Find the total optimal token cost to win all possible machine prizes with 
+B: Find the total optimal token cost to win all possible machine prizes with
 absurdly large prize target values
 """
 
@@ -92,7 +92,7 @@ class Score:
     y: int = field(converter=int)
 
     @classmethod
-    def from_input(cls, input_txt: str) -> "Score":
+    def from_input(cls, input_txt: str) -> Score:
         """
         Create a Score instance from a regex match object.
 
@@ -110,7 +110,7 @@ class Score:
 
         return cls(values[0], values[1])
 
-    def __add__(self, score: "Score") -> "Score":
+    def __add__(self, score: Score) -> Score:
         """
         Return a new Score that is the sum of this and the other Score
 
@@ -122,7 +122,7 @@ class Score:
         """
         return Score(self.x + score.x, self.y + score.y)
 
-    def __sub__(self, score: "Score") -> "Score":
+    def __sub__(self, score: Score) -> Score:
         """
         Return a new Score that is the difference of this and the other Score
 
@@ -134,7 +134,7 @@ class Score:
         """
         return Score(self.x - score.x, self.y - score.y)
 
-    def __mul__(self, multiplier: int | float) -> "Score":
+    def __mul__(self, multiplier: float) -> Score:
         """
         Return a new Score that is the product of this and the given multiplier
 
@@ -146,7 +146,7 @@ class Score:
         """
         return Score(self.x * multiplier, self.y * multiplier)
 
-    def __floordiv__(self, divisor: "Score") -> int:
+    def __floordiv__(self, divisor: Score) -> int:
         """
         Return the integer floor division of this Score by the given divisor Score.
 
@@ -161,7 +161,7 @@ class Score:
         """
         return min(self.x // divisor.x, self.y // divisor.y)
 
-    def __lt__(self, other: "Score") -> bool:
+    def __lt__(self, other: Score) -> bool:
         """
         Compare this score with another score to determine if it is less than.
 
@@ -189,7 +189,7 @@ class Button:
     score: Score
 
     @classmethod
-    def from_input(cls, cost: int, input_txt: str) -> "Button":
+    def from_input(cls, cost: int, input_txt: str) -> Button:
         if (match := re.search(TextPattern.BUTTON.pattern, input_txt)) is None:
             raise ValueError("No match for button pattern")
 
@@ -198,7 +198,7 @@ class Button:
 
         return cls(token_cost=cost, score=Score(values[0], values[1]))
 
-    def __add__(self, other: "Button") -> "Button":
+    def __add__(self, other: Button) -> Button:
         """
         Return a new Button that is the sum of this and the other Button
 
@@ -210,7 +210,7 @@ class Button:
         """
         return Button(self.token_cost + other.token_cost, self.score + other.score)
 
-    def __lt__(self, other: "Button") -> bool:
+    def __lt__(self, other: Button) -> bool:
         """
         Compare this button with another button to determine if it is less than.
 
@@ -222,7 +222,7 @@ class Button:
         """
         return self.score < other.score
 
-    def is_more_efficient(self, other: "Button") -> bool:
+    def is_more_efficient(self, other: Button) -> bool:
         """
         Determine if this button produces the larger score per token
 
@@ -243,8 +243,8 @@ class Button:
         return False
 
     def reach_target(
-        self, start: Score, target: Score, combination: dict["Button", int]
-    ) -> tuple[Score, dict["Button", int]]:
+        self, start: Score, target: Score, combination: dict[Button, int]
+    ) -> tuple[Score, dict[Button, int]]:
         """
         Calculate how many times this button can be pressed to reach or exceed
         the target score from a starting score, and update the combination accordingly.
@@ -260,9 +260,7 @@ class Button:
             the updated combination dictionary.
         """
         count = (target - start) // self.score
-        new_score = Score(
-            start.x + self.score.x * count, start.y + self.score.y * count
-        )
+        new_score = Score(start.x + self.score.x * count, start.y + self.score.y * count)
         combination[self] += count
 
         return (new_score, combination)
@@ -283,7 +281,7 @@ class Equation:
     btn_b: int
     result: int
 
-    def __sub__(self, other: "Equation") -> "Equation":
+    def __sub__(self, other: Equation) -> Equation:
         """
         Return a new Equation that is the difference of this and the other Equation
 
@@ -299,7 +297,7 @@ class Equation:
             self.result - other.result,
         )
 
-    def __mul__(self, multiplier: int) -> "Equation":
+    def __mul__(self, multiplier: int) -> Equation:
         """
         Return a new Equation that is the product of this and the given multiplier
 
@@ -343,7 +341,7 @@ class Machine:
         self.increased_target = self.target + Score(10000000000000, 10000000000000)
 
     @classmethod
-    def from_input(cls, input_match: re.Match[str]) -> "Machine":
+    def from_input(cls, input_match: re.Match[str]) -> Machine:
         """
         Create a Machine instance from a regex match object.
 
@@ -406,9 +404,7 @@ class Machine:
                 self.btn_a if self.btn_a.is_more_efficient(self.btn_b) else self.btn_b
             )
 
-            _, combination = efficient_btn.reach_target(
-                Score(0, 0), target, combination
-            )
+            _, combination = efficient_btn.reach_target(Score(0, 0), target, combination)
             self.winners += [{**combination}]
             return
 
@@ -452,9 +448,7 @@ class Machine:
             else:
                 score -= larger_btn.score
                 combination[larger_btn] -= 1
-                score, combination = smaller_btn.reach_target(
-                    score, target, combination
-                )
+                score, combination = smaller_btn.reach_target(score, target, combination)
 
     def combination_cost(self, combination: dict[Button, int]) -> int:
         """

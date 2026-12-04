@@ -1,7 +1,6 @@
 import re
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = "input_day3_aoc2023.txt"
 
@@ -11,7 +10,7 @@ MIN_Y = 0
 MAX_Y = 139
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -52,8 +51,8 @@ class Cell:
         return INPUTS[self.x][self.y]
 
     @property
-    @lru_cache(maxsize=None)
-    def adjacent_cells(self) -> List[object]:
+    @cache
+    def adjacent_cells(self) -> list[object]:
         adjacent_coordinates = [
             (self.x - 1, self.y - 1),
             (self.x - 1, self.y),
@@ -79,7 +78,7 @@ class InputObject:
     def __repr__(self) -> str:
         return f"{self.value}\nAT:{self.cells}\nADJACENT:{self.adjacent_cells}"
 
-    def add_cells(self) -> List[Cell]:
+    def add_cells(self) -> list[Cell]:
         """Create composing cells for object pursuant to object position"""
 
         self.cells = [
@@ -88,13 +87,11 @@ class InputObject:
         ]
 
     @property
-    @lru_cache(maxsize=None)
-    def adjacent_cells(self) -> List[Cell]:
+    @cache
+    def adjacent_cells(self) -> list[Cell]:
         """Return adjacent cells for object instance"""
         unique_cells = set(
-            adjacent_cell
-            for cell in self.cells
-            for adjacent_cell in cell.adjacent_cells
+            adjacent_cell for cell in self.cells for adjacent_cell in cell.adjacent_cells
         )
         for cell in self.cells:
             unique_cells.discard(cell)
@@ -124,7 +121,7 @@ class Number(InputObject):
         return hash(("Number", self.value, self.line_no, self.span))
 
     @property
-    @lru_cache(maxsize=None)
+    @cache
     def is_part_number(self) -> bool:
         """Check if not all adjacent cells are dots ('.')"""
 
@@ -153,7 +150,7 @@ class Star(InputObject):
         self.add_cells()
 
     @property
-    def adjacent_numbers(self) -> List[int]:
+    def adjacent_numbers(self) -> list[int]:
         """Return values of unique adjacent part numbers"""
 
         adjacent_numbers = []
@@ -188,7 +185,7 @@ class Star(InputObject):
         return 0
 
 
-def parse_numbers(lines: List[str]) -> List[Number]:
+def parse_numbers(lines: list[str]) -> list[Number]:
     """Return number instances found in 2 dimensional input string"""
 
     pattern = re.compile(r"\d+")
@@ -202,7 +199,7 @@ def parse_numbers(lines: List[str]) -> List[Number]:
     return numbers
 
 
-def parse_stars(lines: List[str]) -> List[Star]:
+def parse_stars(lines: list[str]) -> list[Star]:
     """Return star instances found in 2 dimensional input string"""
 
     pattern = re.compile(pattern=r"\*")

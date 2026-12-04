@@ -127,7 +127,7 @@ class FloorMap:
         return len(removable_positions)
 
     @classmethod
-    def from_grid_string(cls, grid_input: list[str]) -> "FloorMap":
+    def from_grid_string(cls, grid_input: list[str]) -> FloorMap:
         """
         Converts the provided grid string plan to a 2D array of a floor plan
         and creates the FloorMap instance accordingly.

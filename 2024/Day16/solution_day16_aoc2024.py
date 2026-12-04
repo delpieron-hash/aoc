@@ -121,7 +121,7 @@ class Direction(Enum):
     SOUTH = (1, 0)
 
     @property
-    def opposite(self) -> "Direction":
+    def opposite(self) -> Direction:
         """
         Get the opposite direction.
 
@@ -137,7 +137,7 @@ class Direction(Enum):
         return opposites[self]
 
     @property
-    def left(self) -> "Direction":
+    def left(self) -> Direction:
         """
         Get the direction to the left of the current direction.
 
@@ -153,7 +153,7 @@ class Direction(Enum):
         return left_rotations[self]
 
     @property
-    def right(self) -> "Direction":
+    def right(self) -> Direction:
         """
         Get the direction to the right of the current direction.
 
@@ -193,7 +193,7 @@ class Distance:
         """
         return (self.turns * 1000) + self.steps
 
-    def __lt__(self, other: "Distance") -> bool:
+    def __lt__(self, other: Distance) -> bool:
         """
         Compare this Distance object with another to determine if it is less than.
 
@@ -206,7 +206,7 @@ class Distance:
         """
         return self.score < other.score
 
-    def __le__(self, other: "Distance") -> bool:
+    def __le__(self, other: Distance) -> bool:
         """
         Compare this Distance object with another to determine
         if it is less than or equal to.
@@ -220,7 +220,7 @@ class Distance:
         """
         return self.score <= other.score
 
-    def add_turns(self, turns: int) -> "Distance":
+    def add_turns(self, turns: int) -> Distance:
         """
         Add the given number of turns to this Distance object.
 
@@ -232,7 +232,7 @@ class Distance:
         """
         return Distance(self.turns + turns, self.steps)
 
-    def add_steps(self, steps: int) -> "Distance":
+    def add_steps(self, steps: int) -> Distance:
         """
         Add the given number of steps to this Distance object.
 
@@ -262,7 +262,7 @@ class DistanceMap:
     SOUTH: Distance = field(factory=Distance)
 
     @classmethod
-    def from_direction(cls, direction: Direction, distance: Distance) -> "DistanceMap":
+    def from_direction(cls, direction: Direction, distance: Distance) -> DistanceMap:
         """
         Create a DistanceMap object from a direction and a distance.
 
@@ -292,7 +292,7 @@ class DistanceMap:
         """
         return min(self.EAST, self.NORTH, self.WEST, self.SOUTH)
 
-    def __lt__(self, other: "DistanceMap") -> bool:
+    def __lt__(self, other: DistanceMap) -> bool:
         """
         Compare this distance map with another by their distance values to determine
         if it is less than.
@@ -314,7 +314,7 @@ class DistanceMap:
             )
         )
 
-    def __le__(self, other: "DistanceMap") -> bool:
+    def __le__(self, other: DistanceMap) -> bool:
         """
         Compare this distance map with another by their distance values to determine
         if it is less than or equal to.
@@ -413,7 +413,7 @@ class CellPath:
     visited: set[tuple[int, int]] = field(factory=set)
     distance_map: DistanceMap = field(factory=DistanceMap)
 
-    def __lt__(self, other: "CellPath") -> bool:
+    def __lt__(self, other: CellPath) -> bool:
         """
         Compare two cell paths by their distance from the start of the maze.
 
@@ -425,7 +425,7 @@ class CellPath:
         """
         return self.distance_map < other.distance_map
 
-    def __le__(self, other: "CellPath") -> bool:
+    def __le__(self, other: CellPath) -> bool:
         """
         Compare two cell paths by their distance from the start of the maze.
 
@@ -476,7 +476,7 @@ class Maze:
         self.height = len(self.maze)
 
     @classmethod
-    def from_text(cls, text: str) -> "Maze":
+    def from_text(cls, text: str) -> Maze:
         """
         Create a Maze from a text string.
 
@@ -599,15 +599,13 @@ class Maze:
                     best_path = current_path
                     self.best_paths = [current_path.visited]
                 elif (
-                    current_path.distance_map.distance
-                    == best_path.distance_map.distance
+                    current_path.distance_map.distance == best_path.distance_map.distance
                 ):
                     self.best_paths.append(current_path.visited)
                 continue
 
             # Explore possible moves to next cell
             for direction, cell in self.get_adjacent_cells(current_path.position):
-
                 # Skip visited cells
                 if cell.coordinates in current_path.visited:
                     continue

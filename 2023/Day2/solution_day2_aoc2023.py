@@ -1,7 +1,6 @@
 import logging
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +11,7 @@ GREEN_LIMIT = 13
 BLUE_LIMIT = 14
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -62,7 +61,7 @@ class GameRound:
 
 
 class Game:
-    def __init__(self, log: str, game_id: int, rounds: List[GameRound]):
+    def __init__(self, log: str, game_id: int, rounds: list[GameRound]):
         self.log = log
         self.game_id = game_id
         self.rounds = rounds
@@ -76,19 +75,15 @@ class Game:
         for game_round in self.rounds:
             if not game_round.is_valid:
                 return False
-        else:
-            return True
+        return True
 
     def set_min_required_cubes(self):
         """Set minimum required cube counts based on largest cube count of rounds"""
 
         for game_round in self.rounds:
-            if game_round.red > self.min_cubes["red"]:
-                self.min_cubes["red"] = game_round.red
-            if game_round.green > self.min_cubes["green"]:
-                self.min_cubes["green"] = game_round.green
-            if game_round.blue > self.min_cubes["blue"]:
-                self.min_cubes["blue"] = game_round.blue
+            self.min_cubes["red"] = max(self.min_cubes["red"], game_round.red)
+            self.min_cubes["green"] = max(self.min_cubes["green"], game_round.green)
+            self.min_cubes["blue"] = max(self.min_cubes["blue"], game_round.blue)
 
     @property
     def min_cube_set_power(self):
@@ -113,7 +108,7 @@ def process_game_log(game_log: str) -> Game:
     return game
 
 
-def parse_id(meta_log: str) -> Optional[str]:
+def parse_id(meta_log: str) -> str | None:
     """Extract game id from string log"""
 
     pattern = r"Game\s(\d+)"
@@ -128,7 +123,7 @@ def parse_id(meta_log: str) -> Optional[str]:
         raise ValueError("Unexpected meta info pattern failure")
 
 
-def parse_cube_info(cube_log: str) -> Optional[Dict[str, str]]:
+def parse_cube_info(cube_log: str) -> dict[str, str] | None:
     """Extract cube color and count from log string"""
 
     pattern = r"(\d+)\s([a-z]+)"
@@ -147,13 +142,13 @@ def parse_cube_info(cube_log: str) -> Optional[Dict[str, str]]:
 def main():
     """Run script"""
 
-    logs: List[str] = read_inputs()
+    logs: list[str] = read_inputs()
 
-    games: List[Game] = [process_game_log(log) for log in logs]
+    games: list[Game] = [process_game_log(log) for log in logs]
 
-    valid_game_ids: List[int] = [game.game_id for game in games if game.is_valid]
+    valid_game_ids: list[int] = [game.game_id for game in games if game.is_valid]
 
-    min_cube_sums: List[int] = [game.min_cube_set_power for game in games]
+    min_cube_sums: list[int] = [game.min_cube_set_power for game in games]
 
     p1 = sum(valid_game_ids)
 

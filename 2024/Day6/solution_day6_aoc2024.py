@@ -69,7 +69,7 @@ class Direction(Enum):
     DOWN = 3
     LEFT = 4
 
-    def turn_right(self) -> "Direction":
+    def turn_right(self) -> Direction:
         """
         Turn the direction to the right.
 
@@ -127,7 +127,7 @@ class Cell:
         """
         return self.value == LabObject.SPACE or self.value == LabObject.VISITED
 
-    def copy(self) -> "Cell":
+    def copy(self) -> Cell:
         """
         Create a copy of the current cell instance
 
@@ -396,7 +396,6 @@ class LabMap:
             None
         """
         while self.guard_cell and self.guard_direction:
-
             # Remove guard from map if out of bounds
             if not (target_cell := self.next_guard_cell()):
                 self.exit_guard(self.guard_cell)
@@ -427,7 +426,6 @@ class LabMap:
             None
         """
         while self.guard_cell and self.guard_direction:
-
             # Remove guard from map if out of bounds
             if not (faced_obstacle := self.next_turn_cell()):
                 return

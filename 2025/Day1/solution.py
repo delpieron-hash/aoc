@@ -67,12 +67,12 @@ class Instruction:
     distance: int = field(validator=[validators.instance_of(int)])
 
     @distance.validator  # pyright: ignore[reportAttributeAccessIssue]
-    def is_non_negative_distance(self, attribute: Attribute, value: int) -> None:
+    def is_non_negative_distance(self, attribute: Attribute[int], value: int) -> None:
         """
         Validate that the rotation distance is non-negative.
 
         Args:
-            attribute (Attribute): The attribute that needs to be validated.
+            attribute (Attribute[int]): Integer attribute that needs to be validated.
             value (int): The value to validate for the attribute.
 
         Returns:

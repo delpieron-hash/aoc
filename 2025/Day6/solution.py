@@ -48,7 +48,7 @@ def read_numbers(input_line: str) -> list[int]:
     return [int(num) for num in NUMBER_PATTERN.findall(input_line)]
 
 
-def read_arithmetic_operators(input_line: str) -> Iterator[Literal["*"] | Literal["+"]]:
+def read_arithmetic_operators(input_line: str) -> Iterator[Literal["*", "+"]]:
     """
     Finds all arithmetic operators in the input line and yields them as an iterator.
 
@@ -56,7 +56,7 @@ def read_arithmetic_operators(input_line: str) -> Iterator[Literal["*"] | Litera
         Literal['*'|'+']: Arithmetic operator found in the input as a literal string.
     """
     for operator in OPERATOR_PATTERN.finditer(input_line):
-        yield cast(Literal["*"] | Literal["+"], operator.group())
+        yield cast(Literal["*", "+"], operator.group())
 
 
 def group_numbers_by_digit_columns(input_lines: list[str]) -> Iterator[list[int]]:

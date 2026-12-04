@@ -1,6 +1,5 @@
 from collections import deque
 from pathlib import Path
-from typing import List, Optional
 
 INPUT_FILE = "input_day10_aoc2023.txt"
 
@@ -61,14 +60,14 @@ class Pipe:
         """Check if connection possible from specified direction"""
         return self.directions[from_direction]
 
-    def get_open_directions(self) -> List[str]:
+    def get_open_directions(self) -> list[str]:
         """Return valid pipe directions"""
         open_directions = [
             direction for direction in self.directions if self.directions[direction]
         ]
         return open_directions
 
-    def get_exit_direction(self, from_direction: str) -> Optional[str]:
+    def get_exit_direction(self, from_direction: str) -> str | None:
         """Return exit direction for successful connection"""
         for direction in self.directions:
             if direction == from_direction:
@@ -131,7 +130,7 @@ class Pipe:
 
 
 class PipeMap:
-    def __init__(self, pipes: List[List[Pipe]]) -> None:
+    def __init__(self, pipes: list[list[Pipe]]) -> None:
         self.map = pipes
         self.max_x = len(pipes[0])
         self.max_y = len(pipes)
@@ -142,7 +141,7 @@ class PipeMap:
         """Return pipe instance from map based on x, y coordinates"""
         return self.map[coordinates[1]][coordinates[0]]
 
-    def set_distances(self) -> Optional[int]:
+    def set_distances(self) -> int | None:
         """Set distance from start for all connected tiles while traversing through loop"""
 
         start_directions = self.start_pipe.get_open_directions()
@@ -175,9 +174,7 @@ class PipeMap:
             next_pipe_1.set_distance(distance)
             next_pipe_2.set_distance(distance)
 
-    def get_next_connecting_pipe(
-        self, pipe: Pipe, from_direction: str
-    ) -> Optional[tuple]:
+    def get_next_connecting_pipe(self, pipe: Pipe, from_direction: str) -> tuple | None:
         """Retrieve next pipe in map if connecting from set direction"""
 
         if not pipe.can_connect(from_direction=from_direction):
@@ -221,7 +218,7 @@ class PipeMap:
         start_pipe.set_flood_map()
         self.start_pipe = start_pipe
 
-    def get_start_directions(self, pipe: Pipe) -> List[str]:
+    def get_start_directions(self, pipe: Pipe) -> list[str]:
         """Return directions in which pipe can connect"""
 
         x, y = pipe.coordinates
@@ -246,7 +243,7 @@ class PipeMap:
 
         return connecting_directions
 
-    def find_starting_coordinates(self) -> Optional[tuple]:
+    def find_starting_coordinates(self) -> tuple | None:
         """Return coordinates of start"""
 
         for y, line in enumerate(self.map):
@@ -343,7 +340,7 @@ class FloodMap:
         return tiles
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -362,7 +359,7 @@ def prettify(pipe_map: str) -> str:
     return pipe_map.translate(PRETTY_CHAR_MAP)
 
 
-def pprint(print_map: List[List[Pipe]]) -> None:
+def pprint(print_map: list[list[Pipe]]) -> None:
     """Print out map in a 2D array shape"""
     for line in print_map:
         for char in line:

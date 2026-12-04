@@ -1,6 +1,5 @@
 import logging
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +29,7 @@ def read_inputs():
     return instructions
 
 
-def get_first_numeric_digit(instruction: str) -> Optional[str]:
+def get_first_numeric_digit(instruction: str) -> str | None:
     """Retrieve the first digit of a string from left to right"""
 
     for char in instruction:
@@ -41,7 +40,7 @@ def get_first_numeric_digit(instruction: str) -> Optional[str]:
     return None
 
 
-def get_last_numeric_digit(instruction: str) -> Optional[str]:
+def get_last_numeric_digit(instruction: str) -> str | None:
     """Retrieve the first digit of a string from right to left"""
 
     for char in instruction[::-1]:
@@ -52,7 +51,7 @@ def get_last_numeric_digit(instruction: str) -> Optional[str]:
     return None
 
 
-def get_first_advanced_digit(instruction: str) -> Optional[str]:
+def get_first_advanced_digit(instruction: str) -> str | None:
     """Retrieve the first numeric or spelled out digit of a string from left to right"""
 
     spelled_first_positions = [
@@ -86,7 +85,7 @@ def get_first_advanced_digit(instruction: str) -> Optional[str]:
     return first_digit
 
 
-def get_last_advanced_digit(instruction: str) -> Optional[str]:
+def get_last_advanced_digit(instruction: str) -> str | None:
     """Retrieve the first numeric or spelled out digit of a string from right to left"""
 
     spelled_last_positions = [
@@ -118,7 +117,7 @@ def get_last_advanced_digit(instruction: str) -> Optional[str]:
     return last_digit
 
 
-def get_simple_code(instruction: str) -> Optional[int]:
+def get_simple_code(instruction: str) -> int | None:
     """Return the two-digit integer hidden in the instruction string as numeric digits"""
 
     first_digit = get_first_numeric_digit(instruction)
@@ -132,7 +131,7 @@ def get_simple_code(instruction: str) -> Optional[int]:
     return code
 
 
-def get_advanced_code(instruction: str) -> Optional[int]:
+def get_advanced_code(instruction: str) -> int | None:
     """Return the two-digit integer hidden in the instruction string as numeric or spelled out digits"""
 
     first_digit = get_first_advanced_digit(instruction)

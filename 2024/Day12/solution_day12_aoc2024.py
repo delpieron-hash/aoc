@@ -122,7 +122,7 @@ class Direction(Enum):
         self.y, self.x = direction
 
     @classmethod
-    def from_index(cls, index: int) -> "Direction":
+    def from_index(cls, index: int) -> Direction:
         """
         Retrieve a direction from the given index
 
@@ -139,7 +139,7 @@ class Direction(Enum):
         raise ValueError("Invalid direction index")
 
     @classmethod
-    def iterate_counterclockwise(cls, start: "Direction") -> Iterator["Direction"]:
+    def iterate_counterclockwise(cls, start: Direction) -> Iterator[Direction]:
         """
         Iterate over all directions in a counterclockwise order from the given direction.
 
@@ -153,7 +153,7 @@ class Direction(Enum):
             yield Direction.from_index((start.index - i) % 4)
 
     @classmethod
-    def count_turns(cls, start: "Direction", end: "Direction") -> int:
+    def count_turns(cls, start: Direction, end: Direction) -> int:
         """
         Count the minimum number of turns from start to end direction.
 
@@ -169,7 +169,7 @@ class Direction(Enum):
         """
         return min((end.index - start.index) % 4, (start.index - end.index) % 4)
 
-    def turn_right(self) -> "Direction":
+    def turn_right(self) -> Direction:
         """
         Turn the direction to the right.
 
@@ -205,7 +205,7 @@ class Plot:
     x: int
     plant: str
 
-    def __lt__(self, other: "Plot") -> bool:
+    def __lt__(self, other: Plot) -> bool:
         """
         Compare this plot with another plot for sorting purposes.
 
@@ -391,7 +391,7 @@ class Region(Area):
         self.fill_interior()
 
     @classmethod
-    def from_plots(cls, garden_plots: set[Plot], plant: str) -> "Region":
+    def from_plots(cls, garden_plots: set[Plot], plant: str) -> Region:
         """
         Create a region area from a set of plots
 
@@ -492,7 +492,7 @@ class Region(Area):
         return self.size * (self.outer_sides + self.inner_sides)
 
     @property
-    def inner_regions(self) -> list["Region"]:
+    def inner_regions(self) -> list[Region]:
         """
         Return the subregions of the region.
 
@@ -504,7 +504,6 @@ class Region(Area):
 
         for line in self.plot_map:
             for plot in line:
-
                 if plot.plant != PlantStatus.HOLE.value:
                     continue
 
@@ -686,7 +685,7 @@ class Garden(Area):
     height: int = field(init=False)
 
     @classmethod
-    def from_text(cls, text: str) -> "Garden":
+    def from_text(cls, text: str) -> Garden:
         """
         Create a garden from text input
 
@@ -717,7 +716,6 @@ class Garden(Area):
 
         for line in self.plot_map:
             for plot in line:
-
                 # Skip plots that are already part of a region
                 if plot in visited_plots:
                     continue

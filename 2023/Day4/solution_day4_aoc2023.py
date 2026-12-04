@@ -1,14 +1,13 @@
 import logging
 import re
 from pathlib import Path
-from typing import List, Optional
 
 logger = logging.getLogger(__name__)
 
 INPUT_FILE = "input_day4_aoc2023.txt"
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -23,14 +22,14 @@ def read_inputs() -> List[str]:
 
 
 class Card:
-    def __init__(self, card_id: int, target_nums: List[int], played_nums: List[int]):
+    def __init__(self, card_id: int, target_nums: list[int], played_nums: list[int]):
         self.card_id = card_id
         self.card_count = 1
         self.target_nums = set(target_nums)
         self.played_nums = set(played_nums)
 
     @property
-    def reward(self) -> Optional[List[int]]:
+    def reward(self) -> list[int] | None:
         """Return new card indices won by this one"""
 
         if not (win_count := len(self.target_nums & self.played_nums)):
@@ -50,7 +49,7 @@ class Card:
         return 0
 
 
-def parse_id(name: str) -> Optional[int]:
+def parse_id(name: str) -> int | None:
     """Retrieve id from game info"""
 
     pattern = re.compile(pattern=r"Card\s+(\d+)")
@@ -79,7 +78,7 @@ def process_cards(card_log: str) -> Card:
     return card
 
 
-def process_rewards(cards: List[Card]) -> None:
+def process_rewards(cards: list[Card]) -> None:
     """Calculate earnings and award new cards"""
 
     for card in cards:
@@ -96,7 +95,7 @@ def main():
 
     inputs = read_inputs()
 
-    cards: List[Card] = [process_cards(card_log) for card_log in inputs]
+    cards: list[Card] = [process_cards(card_log) for card_log in inputs]
 
     process_rewards(cards)
 

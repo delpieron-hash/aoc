@@ -111,7 +111,7 @@ class MagicField:
                 self.stone_map[stone] = 1
 
     @classmethod
-    def from_text(cls, text: str) -> "MagicField":
+    def from_text(cls, text: str) -> MagicField:
         """
         Create a MagicField from a text string.
 

@@ -1,11 +1,10 @@
 import re
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = "input_day6_aoc2023.txt"
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -28,7 +27,7 @@ class Race:
         return f"T:{self.time}ms D:{self.distance}"
 
     @property
-    def record_distances(self) -> List[int]:
+    def record_distances(self) -> list[int]:
         """Calculate all record breaking distances for each potential millisecond of acceleration"""
 
         distances = []
@@ -39,7 +38,7 @@ class Race:
         return distances
 
 
-def parse_numbers(line: str) -> List[int]:
+def parse_numbers(line: str) -> list[int]:
     """Retrieve integers from input line"""
 
     pattern = re.compile(r"\d+")
@@ -48,7 +47,7 @@ def parse_numbers(line: str) -> List[int]:
     return nums
 
 
-def get_product(nums: List[int]) -> int:
+def get_product(nums: list[int]) -> int:
     """Multiply all items of a list and return product"""
 
     result = 1

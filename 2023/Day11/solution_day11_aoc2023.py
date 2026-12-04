@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = "input_day11_aoc2023.txt"
 OUTPUT_FILE = "output_day11_aoc2023.txt"
@@ -7,7 +6,7 @@ EMPTY_SPACE = "."
 GALAXY = "#"
 
 
-def read_inputs() -> List[str]:
+def read_inputs() -> list[str]:
     """Read inputs from file"""
 
     with open(
@@ -21,7 +20,7 @@ def read_inputs() -> List[str]:
     return inputs
 
 
-def write_to_file(inputs: List[str]) -> None:
+def write_to_file(inputs: list[str]) -> None:
     """Read inputs from file"""
 
     with open(
@@ -30,8 +29,7 @@ def write_to_file(inputs: List[str]) -> None:
         encoding="utf-8",
         newline="",
     ) as f:
-        for row in inputs:
-            f.write(f"{row}\n")
+        f.writelines(f"{row}\n" for row in inputs)
 
 
 def is_empty_row(row: str) -> bool:
@@ -39,7 +37,7 @@ def is_empty_row(row: str) -> bool:
     return GALAXY not in row
 
 
-def insert_empty_row(row_idx: int, src: List[str], count: int = 1) -> None:
+def insert_empty_row(row_idx: int, src: list[str], count: int = 1) -> None:
     """Insert empty row to 2D array at set index"""
 
     empty_row = "".join([EMPTY_SPACE for i in range(len(src[0]))])
@@ -47,7 +45,7 @@ def insert_empty_row(row_idx: int, src: List[str], count: int = 1) -> None:
         src.insert(row_idx, empty_row)
 
 
-def is_empty_col(col_idx: int, src: List[str]) -> bool:
+def is_empty_col(col_idx: int, src: list[str]) -> bool:
     """Check if inputs at column id contain no galaxy"""
     for row in src:
         if row[col_idx] == GALAXY:
@@ -55,7 +53,7 @@ def is_empty_col(col_idx: int, src: List[str]) -> bool:
     return True
 
 
-def insert_empty_col(col_idx: int, src: List[str], count: int = 1) -> List[str]:
+def insert_empty_col(col_idx: int, src: list[str], count: int = 1) -> list[str]:
     """Insert empty column to 2D array at set index"""
 
     new_dataset = []
@@ -69,7 +67,7 @@ def insert_empty_col(col_idx: int, src: List[str], count: int = 1) -> List[str]:
     return new_dataset
 
 
-def expand_empty_space(inputs: List[str], insertion_count: int) -> List[str]:
+def expand_empty_space(inputs: list[str], insertion_count: int) -> list[str]:
     """Duplicate empty rows and columns to simulate selective expansion"""
 
     empty_row_ids = [idx for idx, row in enumerate(inputs) if is_empty_row(row=row)]
@@ -96,16 +94,16 @@ class Galaxy:
     def __repr__(self) -> str:
         return f"G({self.x},{self.y})"
 
-    def calculate_distance(self, other: "Galaxy") -> int:
+    def calculate_distance(self, other: Galaxy) -> int:
         """Return the grid-like distance between two object coordinates"""
         return abs(self.x - other.x) + abs(self.y - other.y)
 
-    def sum_all_distances(self, others: List["Galaxy"]) -> int:
+    def sum_all_distances(self, others: list[Galaxy]) -> int:
         """Return the sum of all distances compared to other galaxies"""
         return sum(self.calculate_distance(other=galaxy) for galaxy in others)
 
 
-def get_galaxies(space: List[str]) -> List[Galaxy]:
+def get_galaxies(space: list[str]) -> list[Galaxy]:
     """Find galaxy symbols and return their position"""
     galaxies = []
     for row_idx, row in enumerate(space):

@@ -1,7 +1,6 @@
 import re
 from collections import Counter
 from pathlib import Path
-from typing import List, Optional
 
 INPUT_FILE = "input_day7_aoc2023.txt"
 
@@ -147,7 +146,7 @@ class Hand:
         self.p2_strength = HAND_RANKS.get(self.p2_rank, 1)
 
 
-def parse_hand(line: str) -> Optional[Hand]:
+def parse_hand(line: str) -> Hand | None:
     """Return Hand istance from input string"""
 
     pattern = re.compile(r"(\w+)\s*(\d+)")
@@ -160,7 +159,7 @@ def parse_hand(line: str) -> Optional[Hand]:
     raise ValueError
 
 
-def read_hand_inputs() -> List[Hand]:
+def read_hand_inputs() -> list[Hand]:
     """Read inputs from file"""
 
     with open(
@@ -177,7 +176,7 @@ def read_hand_inputs() -> List[Hand]:
 def main():
     """Run script"""
 
-    hands: List[Hand] = read_hand_inputs()
+    hands: list[Hand] = read_hand_inputs()
 
     p1_sorted_hands = sorted(
         hands,

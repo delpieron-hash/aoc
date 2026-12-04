@@ -2,7 +2,6 @@ import math
 import re
 from itertools import cycle
 from pathlib import Path
-from typing import Dict, Optional
 
 INPUT_FILE = "input_day8_aoc2023.txt"
 
@@ -16,7 +15,7 @@ class NetworkPoint:
     def __repr__(self) -> str:
         return f"{self.name} (L:{self.left},R:{self.right})"
 
-    def next_point(self, direction: str) -> Optional[str]:
+    def next_point(self, direction: str) -> str | None:
         """Return next point name based on direction"""
 
         if direction == "L":
@@ -27,7 +26,7 @@ class NetworkPoint:
         raise ValueError("Unexpected direction received")
 
 
-def read_inputs() -> Dict:
+def read_inputs() -> dict:
     """Read inputs from file"""
 
     with open(
@@ -59,8 +58,8 @@ def parse_network_point(line: str) -> NetworkPoint:
 
 
 def count_steps(
-    network: Dict, directions: str, start: str, end_letter: str
-) -> Optional[int]:
+    network: dict, directions: str, start: str, end_letter: str
+) -> int | None:
     """Return the number of steps taken from network start to end"""
 
     current_point: NetworkPoint = network[start]
@@ -73,8 +72,8 @@ def count_steps(
 
 #! Brute force, doesn't work, solution not within iterable range (over 2billion)
 def p2_count_steps(
-    network: Dict, directions: str, start_letter: str, end_letter: str
-) -> Optional[int]:
+    network: dict, directions: str, start_letter: str, end_letter: str
+) -> int | None:
     """Return the number of steps taken from network starts to network ends"""
 
     current_points = [network[p] for p in network if p.endswith(start_letter)]
@@ -87,7 +86,7 @@ def p2_count_steps(
             return idx + 1
 
 
-def count_cycle_length(network: Dict, directions: str, start: str) -> Optional[int]:
+def count_cycle_length(network: dict, directions: str, start: str) -> int | None:
     """Count the steps required for point to get back to itself"""
 
     current_point: NetworkPoint = network[start]
@@ -99,8 +98,8 @@ def count_cycle_length(network: Dict, directions: str, start: str) -> Optional[i
 
 
 def count_steps_multiple(
-    network: Dict, directions: str, start: str, end_letter: str, end_count: int = 1
-) -> Optional[int]:
+    network: dict, directions: str, start: str, end_letter: str, end_count: int = 1
+) -> int | None:
     """Return the number of steps taken from network start to fixed number of ends"""
 
     current_point: NetworkPoint = network[start]

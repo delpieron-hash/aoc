@@ -69,7 +69,7 @@ class TrailMap:
     height: int
 
     @classmethod
-    def from_text(cls, text: str) -> "TrailMap":
+    def from_text(cls, text: str) -> TrailMap:
         """
         Create a TrailMap from a text string.
 

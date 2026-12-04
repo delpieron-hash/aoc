@@ -61,7 +61,7 @@ class JunctionBox:
     circuit_id: int | None = None
 
     @classmethod
-    def from_line(cls, input_line: str) -> "JunctionBox":
+    def from_line(cls, input_line: str) -> JunctionBox:
         """
         Create a JunctionBox instance based on the 3 dimensional coordinates
         included in the provided line input.

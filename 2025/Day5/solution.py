@@ -64,7 +64,7 @@ class IdRange:
         """
         return self.max_value - self.min_value + 1
 
-    def __lt__(self, other_range: "IdRange") -> bool:
+    def __lt__(self, other_range: IdRange) -> bool:
         """
         Compares the current range with another range and determines
         if this range is less than the provided one.
@@ -80,7 +80,7 @@ class IdRange:
         """
         return self.max_value < other_range.min_value
 
-    def has_overlap(self, other_range: "IdRange") -> bool:
+    def has_overlap(self, other_range: IdRange) -> bool:
         """
         Determines if the current range has any IDs that also fall within
         the provided other range.
@@ -93,7 +93,7 @@ class IdRange:
         """
         return not (self < other_range or other_range < self)
 
-    def extend(self, other_range: "IdRange") -> None:
+    def extend(self, other_range: IdRange) -> None:
         """
         Combines the current range with another IdRange.
 
@@ -149,7 +149,7 @@ class IdRangeCollection:
         return sum(id_range.span for id_range in self.id_ranges)
 
     @classmethod
-    def from_overlapping_ranges(cls, id_ranges: list[IdRange]) -> "IdRangeCollection":
+    def from_overlapping_ranges(cls, id_ranges: list[IdRange]) -> IdRangeCollection:
         """
         Create an instance of the current class from a list of IdRanges that
         potentially overlap. The created item should have ranges that are merged

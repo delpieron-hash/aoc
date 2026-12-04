@@ -1,11 +1,10 @@
 import re
 from pathlib import Path
-from typing import List
 
 INPUT_FILE = "input_day9_aoc2023.txt"
 
 
-def read_inputs() -> List[List[int]]:
+def read_inputs() -> list[list[int]]:
     """Read inputs from file"""
 
     with open(
@@ -22,7 +21,7 @@ def read_inputs() -> List[List[int]]:
 
 
 class Puzzle:
-    def __init__(self, numbers: List[int]):
+    def __init__(self, numbers: list[int]):
         self.numbers = numbers
         self.next = numbers[-1]
         self.previous = numbers[0]
@@ -54,7 +53,7 @@ class Puzzle:
         """Check if all elements in list are the same integer"""
         return self.numbers.count(self.numbers[0]) == len(self.numbers)
 
-    def create_difference_puzzle(self) -> "Puzzle":
+    def create_difference_puzzle(self) -> Puzzle:
         """Return new puzzle with current differences"""
         differences = [
             self.numbers[i + 1] - self.numbers[i] for i in range(len(self.numbers) - 1)

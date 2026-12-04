@@ -28,7 +28,7 @@ class Point:
     y: int
 
     @classmethod
-    def from_line(cls, input_line: str) -> "Point":
+    def from_line(cls, input_line: str) -> Point:
         if match := POINT_PATTERN.search(input_line):
             x, y = map(int, match.group(1, 2))
             return cls(x, y)
@@ -73,8 +73,7 @@ def main(test: bool = False) -> None:
         rectangle_area = (abs(point_a.x - point_b.x) + 1) * (
             abs(point_a.y - point_b.y) + 1
         )
-        if rectangle_area > largest_rectangle:
-            largest_rectangle = rectangle_area
+        largest_rectangle = max(largest_rectangle, rectangle_area)
 
     print(f"Problem 1: {largest_rectangle}")
 

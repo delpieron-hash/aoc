@@ -1,7 +1,7 @@
 import multiprocessing
 import re
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator, List
 
 INPUT_FILE = "test_input_day12_aoc2023.txt"
 
@@ -16,7 +16,7 @@ DAMAGED_PATTERN = re.compile(pattern=r"1+")
 BINARY_TRANSFORM = str.maketrans({"#": "1", ".": "0"})
 
 
-def read_inputs() -> List["SpringRow"]:
+def read_inputs() -> list[SpringRow]:
     """Read inputs from file"""
 
     with open(
@@ -50,7 +50,7 @@ def create_arrangements(length: int, g_limit: int) -> Generator:
 
 
 class SpringRow:
-    def __init__(self, springline: str, spring_groups: List[int]) -> None:
+    def __init__(self, springline: str, spring_groups: list[int]) -> None:
         self.unknown_positions = [
             i for i, _ in enumerate(springline) if springline[i] == UNKNOWN
         ]
@@ -139,10 +139,10 @@ def collect_p1_arrangements(row: SpringRow) -> int:
 
 
 def count_valid_arrangements(
-    checked_chars: List[str],
-    next_chars: List[str],
-    control_groups: List[int],
-    current_groups: List,
+    checked_chars: list[str],
+    next_chars: list[str],
+    control_groups: list[int],
+    current_groups: list,
 ) -> int:
     current_count = 0
 
@@ -194,12 +194,9 @@ def count_valid_arrangements(
                 current_groups=current_groups,
             )
 
-    else:
-        if all(
-            [curr == control for curr, control in zip(current_groups, control_groups)]
-        ):
-            current_count += 1
-        return current_count
+    if all([curr == control for curr, control in zip(current_groups, control_groups)]):
+        current_count += 1
+    return current_count
 
 
 def main():
