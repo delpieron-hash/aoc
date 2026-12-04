@@ -42,12 +42,13 @@ repos:
 
   - repo: local
     hooks:
-      - id: pyright
-        name: Type Checking (pyright)
+      - id: pyrefly
+        name: Type Checking (pyrefly)
         description: Static type checking for Python
-        entry: uv run pyright
+        entry: uv run pyrefly check
         language: system
         types: [python]
+        pass_filenames: false
         always_run: true
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
