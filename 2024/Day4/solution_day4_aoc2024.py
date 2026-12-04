@@ -4,7 +4,7 @@ Day 4
 
 Full problem: https://adventofcode.com/2024/day/4
 
-A: Count the number of times XMAS appears in the word map 
+A: Count the number of times XMAS appears in the word map
     in horizontal, vertical, and diagonal directions
 
 B: Count the number of times an X shape of MAS appears in the word map
@@ -52,7 +52,6 @@ class CharPoint:
 
 
 class WordMap:
-
     def __init__(self, word_map: list[list[str]]) -> None:
         self.map = word_map
         self.width = len(word_map[0])
@@ -186,12 +185,10 @@ class WordMap:
         """
         count = 0
         for first in self.traverse_map():
-
             if first.value != "X":
                 continue
 
             for second in self.adjacent_points(first):
-
                 if second.value != "M":
                     continue
 

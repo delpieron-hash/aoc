@@ -10,7 +10,11 @@ B: Find the correct multiplications that are enabled by contextual instructions
 """
 
 import re
+from enum import Enum
 from pathlib import Path
+from typing import Any
+
+from attrs import define
 
 INPUT_FILE = "input_day3_aoc2024.txt"
 
@@ -73,11 +77,6 @@ def process_multiplication(instruction: str) -> int:
 #########################
 # Version 2 (tokenizer)
 #########################
-
-from enum import Enum
-from typing import Any
-
-from attrs import define
 
 
 class TokenType(Enum):

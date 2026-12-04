@@ -19,7 +19,6 @@ TEST_OUTPUT_FILE = "test_output_day7_aoc2024.txt"
 
 
 class Equation:
-
     def __init__(self, test_num: int, numbers: list[int], operands: list[str]) -> None:
         self.test_num = test_num
         self.numbers = numbers
@@ -57,7 +56,6 @@ class Equation:
 
         # Recursive case
         if total <= self.test_num:
-
             # Base case - No more numbers and still below target
             if not numbers:
                 return False

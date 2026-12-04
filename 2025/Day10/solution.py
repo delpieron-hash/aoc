@@ -11,11 +11,10 @@ B:.
 
 import itertools
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Literal
 
-from attrs import define, field
+from attrs import define
 
 INPUT_FILE = "input.txt"
 TEST_INPUT_FILE = "test_input.txt"
@@ -120,7 +119,6 @@ class Machine:
                 lambda x: tuple(map(int, x.strip("()").split(","))),
                 components["buttons"].strip().split(),
             )
-            joltages = map(int, components["joltages"].strip("{}").split(","))
 
             buttons = [Button(size, wiring) for wiring in wirings]
 
@@ -165,7 +163,7 @@ def main(test: bool = False) -> None:
 
     print(f"Problem 1: {sum(button_presses)}")
 
-    print(f"Problem 2: ")
+    print("Problem 2: ")
 
 
 if __name__ == "__main__":

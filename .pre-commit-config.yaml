@@ -51,17 +51,23 @@ repos:
         pass_filenames: false
         always_run: true
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+  - repo: local
     hooks:
       - id: ruff-check
         name: Python Linting (ruff)
         description: Lints all discovered Python files, optionally fixing errors
-        args: [--fix]
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
 
       - id: ruff-format
         name: Python Formatting (ruff)
         description: Formats all discovered Python files
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
 
   - repo: local
     hooks:

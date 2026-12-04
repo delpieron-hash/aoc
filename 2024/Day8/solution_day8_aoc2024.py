@@ -84,7 +84,6 @@ class Node:
 
 
 class CityMap:
-
     def __init__(self, city_map: str) -> None:
         """
         Initialize a CityMap instance from a string of text
@@ -234,7 +233,6 @@ class CityMap:
         for antenna in self.antennas:
             antenna_nodes = self.antennas[antenna]
             for a1, a2 in combinations(antenna_nodes, 2):
-
                 dy, dx = a2.y - a1.y, a2.x - a1.x
                 points: list[tuple[int, int]] = []
 

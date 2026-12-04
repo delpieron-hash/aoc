@@ -123,7 +123,6 @@ def process_rules(ordering_rules: list[str]) -> dict[int, NumberRule]:
     num_rules = {}
 
     for rule in ordering_rules:
-
         if match := re.match(r"^(\d+)\|(\d+)$", rule):
             left = int(match.group(1))
             right = int(match.group(2))

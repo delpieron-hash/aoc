@@ -4,8 +4,8 @@ Day 2
 
 Full problem: https://adventofcode.com/2024/day/2
 
-A: Find the count of lists of numbers that satisfy two rules. The numbers must be 
-either in increasing or decreasing order. The difference between two adjacent 
+A: Find the count of lists of numbers that satisfy two rules. The numbers must be
+either in increasing or decreasing order. The difference between two adjacent
 numbers must be between 1 and 3.
 
 B: Allow one number to be omitted from the list to satisfy the two rules.
@@ -33,7 +33,6 @@ def read_input(filename: str | None = None) -> list[list[int]]:
     num_pattern = re.compile(r"(\d+)")
 
     with open(input_src, "r") as f:
-
         matches = [re.findall(num_pattern, line.strip()) for line in f]
         nums = [list(map(int, match)) for match in matches]
 
