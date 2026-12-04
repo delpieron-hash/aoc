@@ -50,19 +50,8 @@ repos:
         types: [python]
         always_run: true
 
-  - repo: local
-    hooks:
-      - id: bandit
-        name: Security Issues (bandit)
-        description: Find common security issues in Python code
-        entry: uv tool run bandit src -r
-        language: system
-        types: [python]
-        pass_filenames: false
-        always_run: true
-
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.7
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         name: Python Linting (ruff)

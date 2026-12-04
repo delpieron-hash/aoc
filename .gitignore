@@ -11,5 +11,5 @@
 timing.py
 profiler.py
 
-# Environment
-pyproject.toml
+# Serena
+.serena
