@@ -45,6 +45,30 @@ def get_distance(start: ColorWaypoint, end: ColorWaypoint) -> int:
     return end - start if end > start else end + 6 - start
 
 
+def solve(instructions: str) -> tuple[int, int]:
+    """Solve both parts of the puzzle for a fixed series of instructions.
+
+    Args:
+        instructions (str): Series of instructions as a string.
+
+    Returns:
+        tuple[int, int]: Part 1 and 2 solutions packed as a tuple.
+    """
+    start = ColorWaypoint.r
+
+    # Problem 1
+    colored_path = [ColorWaypoint[letter] for letter in instructions]
+    distance = sum(get_distance(a, b) for a, b in pairwise([start] + colored_path))
+
+    # Problem 2
+    # Red starts and has the highest value, hence a descending color value order is
+    # the same as always taking the farthest move from current color.
+    max_colored_path = sorted([start] + colored_path, reverse=True)
+    max_distance = sum(get_distance(a, b) for a, b in pairwise(max_colored_path))
+
+    return distance, max_distance
+
+
 def main(test: bool = False) -> None:
     """Main script entry point.
 
@@ -60,19 +84,9 @@ def main(test: bool = False) -> None:
 
     instructions = read_line(input_src=input_src, pattern=r"[roygbv]+").group()
 
-    start = ColorWaypoint.r
-
-    # Problem 1
-    colored_path = [ColorWaypoint[letter] for letter in instructions]
-    distance = sum(get_distance(a, b) for a, b in pairwise([start] + colored_path))
-    print(f"Problem 1: {distance}")
-
-    # Problem 2
-    # Red starts and has the highest value, hence a descending color value order is
-    # the same as always taking the farthest move from current color.
-    max_colored_path = sorted([start] + colored_path, reverse=True)
-    max_distance = sum(get_distance(a, b) for a, b in pairwise(max_colored_path))
-    print(f"Problem 2: {max_distance}")
+    p1_distance, p2_max_distance = solve(instructions=instructions)
+    print(f"Problem 1: {p1_distance}")
+    print(f"Problem 2: {p2_max_distance}")
 
 
 if __name__ == "__main__":
