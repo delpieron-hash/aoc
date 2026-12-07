@@ -1,6 +1,7 @@
 """Run every day's solutions on provided canonical examples."""
 
 import importlib
+import io
 from pathlib import Path
 
 import pytest
@@ -70,8 +71,9 @@ def collect_cases() -> list[pytest.ParameterSet]:
 def test_example(module: str, part: int, example: str, expected: str) -> None:
     """Ensure the day's solution gives the expected answer for the example.
 
-    Every day's solution module must provide a solve function returning part 1
-    and part 2 answers of the puzzle as a tuple.
+    Every day's solution module must provide a parse and a solve function.
+    Parse reads the example text as a stream, solve returns part 1 and part 2
+    answers of the puzzle as a tuple.
 
     Args:
         module (str): Import name of the day's solution module.
@@ -82,5 +84,7 @@ def test_example(module: str, part: int, example: str, expected: str) -> None:
     Returns:
         None
     """
+    print(f"Example:\n{example}\nExpected: {expected}")
     solution = importlib.import_module(module)
-    assert str(solution.solve(example)[part - 1]) == expected
+    data = solution.parse(io.StringIO(example))
+    assert str(solution.solve(data)[part - 1]) == expected

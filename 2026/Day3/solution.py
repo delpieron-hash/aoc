@@ -11,20 +11,32 @@ B: Count squares having a tree at each corner at any rotation.
 
 import itertools
 from collections.abc import Sequence
-from pathlib import Path
+from typing import TextIO
 
-from aoc_helpers import parse_args, read_lines
+from aoc_helpers import read_lines, run
 
-INPUT_FILE = "input.txt"
-TEST_INPUT_FILE = "test_input.txt"
+
+def parse(text: TextIO) -> list[str]:
+    """Parse the forest map from the puzzle input.
+
+    Each character represents a tile of the forest. '#' marks trees, '.' open ground.
+
+    Args:
+        text (TextIO): 2D grid shaped puzzle input as a text stream.
+
+    Returns:
+        list[str]: 2D grid map as a list of strings.
+    """
+    return [row_match.group() for row_match in read_lines(text, pattern=r"[#.]+")]
 
 
 def solve(forest_map: Sequence[str]) -> tuple[int, int]:
     """Solve both parts of the puzzle for the given forest map.
 
+    Trees are marked by the '#' character on the map.
+
     Args:
-        forest_map (Sequence[str]): Forest grid as rows of strings. '#' marks a tree
-            and '.' marks open ground.
+        forest_map (Sequence[str]): Forest grid as rows of strings.
 
     Returns:
         tuple[int, int]: Part 1 and 2 solutions packed as a tuple.
@@ -57,27 +69,5 @@ def solve(forest_map: Sequence[str]) -> tuple[int, int]:
     return aligned_squares, aligned_squares + rotated_squares
 
 
-def main(test: bool = False) -> None:
-    """Main script entry point.
-
-    Reads input, solves puzzle and prints the solution to both problem slices.
-
-    Args:
-        test (bool): Flag if solution should run on test input. False by default.
-
-    Returns:
-        None
-    """
-    input_src = Path(__file__).parent / (TEST_INPUT_FILE if test else INPUT_FILE)
-
-    forest_map = [
-        row_match.group() for row_match in read_lines(input_src, pattern=r"[#.]+")
-    ]
-
-    p1, p2 = solve(forest_map=forest_map)
-    print(f"Problem 1: {p1}")
-    print(f"Problem 2: {p2}")
-
-
 if __name__ == "__main__":
-    main(test=parse_args().test)
+    run(__file__, parse, solve)

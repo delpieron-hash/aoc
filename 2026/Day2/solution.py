@@ -12,12 +12,9 @@ B: Calculate the maximum total travel distance possible by rearranging instructi
 
 from enum import IntEnum
 from itertools import pairwise
-from pathlib import Path
+from typing import TextIO
 
-from aoc_helpers import parse_args, read_line
-
-INPUT_FILE = "input.txt"
-TEST_INPUT_FILE = "test_input.txt"
+from aoc_helpers import read_line, run
 
 
 class ColorWaypoint(IntEnum):
@@ -45,6 +42,20 @@ def get_distance(start: ColorWaypoint, end: ColorWaypoint) -> int:
     return end - start if end > start else end + 6 - start
 
 
+def parse(text: TextIO) -> str:
+    """Parse the series of instructions from the first line of the puzzle input.
+
+    Each letter is the first letter of a waypoint color the robot must move to.
+
+    Args:
+        text (TextIO): Puzzle input as a text stream.
+
+    Returns:
+        str: Series of instructions as a string.
+    """
+    return read_line(text, pattern=r"[roygbv]+").group()
+
+
 def solve(instructions: str) -> tuple[int, int]:
     """Solve both parts of the puzzle for a fixed series of instructions.
 
@@ -69,25 +80,5 @@ def solve(instructions: str) -> tuple[int, int]:
     return distance, max_distance
 
 
-def main(test: bool = False) -> None:
-    """Main script entry point.
-
-    Reads input, solves puzzle and prints the solution to both problem slices.
-
-    Args:
-        test (bool): Flag if solution should run on test input. False by default.
-
-    Returns:
-        None
-    """
-    input_src = Path(__file__).parent / (TEST_INPUT_FILE if test else INPUT_FILE)
-
-    instructions = read_line(input_src=input_src, pattern=r"[roygbv]+").group()
-
-    p1_distance, p2_max_distance = solve(instructions=instructions)
-    print(f"Problem 1: {p1_distance}")
-    print(f"Problem 2: {p2_max_distance}")
-
-
 if __name__ == "__main__":
-    main(test=parse_args().test)
+    run(__file__, parse, solve)

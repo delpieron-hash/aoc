@@ -9,41 +9,41 @@ A: Calculate the product of the 3 most commonly occurring IDs.
 B: Calculate the product of the 3 least commonly occurring IDs.
 """
 
-import re
 from collections import Counter
+from collections.abc import Iterable, Iterator
 from math import prod
-from pathlib import Path
+from typing import TextIO
 
-from aoc_helpers import parse_args, read_lines
-
-INPUT_FILE = "input.txt"
-TEST_INPUT_FILE = "test_input.txt"
+from aoc_helpers import read_lines, run
 
 
-def main(test: bool = False) -> None:
-    """Main script entry point.
+def parse(text: TextIO) -> Iterator[int]:
+    """Parse the item IDs from the puzzle input.
 
-    Reads input, solves puzzle and prints the solution to both problem slices.
+    IDs are read lazily, one line at a time.
 
     Args:
-        test (bool): Flag if solution should run on test input. False by default.
+        text (TextIO): Puzzle input as a text stream.
 
     Returns:
-        None
+        Iterator[int]: Item IDs in input order.
+    """
+    return (int(num.group()) for num in read_lines(text, pattern=r"\d+"))
+
+
+def solve(ids: Iterable[int]) -> tuple[int, int]:
+    """Solve both parts of the puzzle for the given item IDs.
+
+    Args:
+        ids (Iterable[int]): Item IDs parsed from input.
+
+    Returns:
+        tuple[int, int]: Part 1 and 2 solutions packed as a tuple.
 
     Raises:
         ValueError: If the puzzle cannot be solved due to distribution of IDs.
     """
-
-    input_src = Path(__file__).parent / (TEST_INPUT_FILE if test else INPUT_FILE)
-
-    integers = re.compile(r"\d+")
-    numbers = (
-        int(num.group()) for num in read_lines(input_src=input_src, pattern=integers)
-    )
-
-    id_counts = Counter(numbers)
-    id_counts_ranked = id_counts.most_common()
+    id_counts_ranked = Counter(ids).most_common()
     ids_ranked_by_count = [item_id for item_id, _ in id_counts_ranked]
 
     # Validate input dataset
@@ -65,12 +65,12 @@ def main(test: bool = False) -> None:
 
     # Problem 1
     most_common_product = prod(ids_ranked_by_count[:item_count])
-    print(f"Problem 1: {most_common_product}")
 
     # Problem 2
     least_common_product = prod(ids_ranked_by_count[-item_count:])
-    print(f"Problem 2: {least_common_product}")
+
+    return most_common_product, least_common_product
 
 
 if __name__ == "__main__":
-    main(test=parse_args().test)
+    run(__file__, parse, solve)
