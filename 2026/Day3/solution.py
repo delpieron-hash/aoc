@@ -50,11 +50,13 @@ def solve(forest_map: Sequence[str]) -> tuple[int, int]:
     aligned_squares = 0
     rotated_squares = 0
 
+    # Sorted trees keep topleft at or above topright in row order.
     for topleft, topright in itertools.combinations(sorted(tree_set), 2):
         delta_rows = topright[0] - topleft[0]
         delta_cols = topright[1] - topleft[1]
 
-        if delta_cols < 1:
+        # Count right-facing sides only to avoid duplicates.
+        if delta_cols <= 0:
             continue
 
         bottomright = (topright[0] + delta_cols, topright[1] - delta_rows)
