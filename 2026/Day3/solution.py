@@ -44,8 +44,8 @@ def solve(forest_map: Sequence[str]) -> tuple[int, int]:
     tree_set = {
         (row_idx, col_idx)
         for row_idx, row in enumerate(forest_map)
-        for col_idx, col in enumerate(row)
-        if col == "#"
+        for col_idx, tile in enumerate(row)
+        if tile == "#"
     }
     aligned_squares = 0
     rotated_squares = 0
